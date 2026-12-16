@@ -258,5 +258,86 @@
       "system-design"
     ],
     "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-022",
+    "title": "Kenney Assets",
+    "url": "https://kenney.nl/assets",
+    "description": "Free CC0 game art, audio and UI packs.",
+    "category": "gamedev",
+    "level": "beginner",
+    "tags": [
+      "assets",
+      "cc0",
+      "art"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-023",
+    "title": "OpenGameArt",
+    "url": "https://opengameart.org/",
+    "description": "Community game art and sound; check each item's license.",
+    "category": "gamedev",
+    "level": "beginner",
+    "tags": [
+      "assets",
+      "art",
+      "audio"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-024",
+    "title": "Godot Docs",
+    "url": "https://docs.godotengine.org/",
+    "description": "Official guide to the open source Godot engine.",
+    "category": "gamedev",
+    "level": "beginner",
+    "tags": [
+      "godot",
+      "engine"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-025",
+    "title": "MDN Game Development",
+    "url": "https://developer.mozilla.org/en-US/docs/Games",
+    "description": "Guides for building games with web technology.",
+    "category": "gamedev",
+    "level": "intermediate",
+    "tags": [
+      "javascript",
+      "web"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-026",
+    "title": "Poly Haven",
+    "url": "https://polyhaven.com/",
+    "description": "CC0 textures, HDRIs and 3D models.",
+    "category": "gamedev",
+    "level": "intermediate",
+    "tags": [
+      "assets",
+      "cc0",
+      "3d"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-027",
+    "title": "Game Programming Patterns",
+    "url": "https://gameprogrammingpatterns.com/",
+    "description": "Free online book on patterns used in games.",
+    "category": "gamedev",
+    "level": "advanced",
+    "tags": [
+      "patterns",
+      "architecture"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
   }
 ]

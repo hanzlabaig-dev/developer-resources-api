@@ -40,11 +40,14 @@ export function build(outDir = join(root, 'dist'), siteUrl = process.env.SITE_UR
 
   // Data is inlined so pages render at once; "<" is escaped so text cannot close the script tag.
   const data = JSON.stringify(resources).replaceAll('<', '\\u003c');
+  const heroes = readFileSync(join(root, 'web/heroes.js'), 'utf8');
   const page = (source) => readFileSync(join(root, source), 'utf8')
+    .replace('__HEROES__', () => heroes)
     .replaceAll('__SITE_URL__', () => siteUrl.replace(/\/$/, ''))
     .replace('__DATA__', () => data);
   write('embed.html', page('widget/embed.html'));
   write('index.html', page('web/index.html'));
+  for (const file of ['favicon.svg', 'og.png']) write(file, readFileSync(join(root, 'web', file)));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

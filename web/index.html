@@ -3,11 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free developer resources, searchable and available as a JSON API.">
-<title>Developer Resources</title>
+<title>DEVengers HQ: Developer Resources</title>
+<meta name="theme-color" content="#0b0d1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DEVengers HQ: Developer Resources">
+<meta property="og:description" content="Pick your hero and get a learning mission. Free resources with a JSON API.">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:image" content="__SITE_URL__/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="__SITE_URL__/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  :root { color-scheme: light dark; --accent: light-dark(#3b49df, #9aa5ff); --card: light-dark(#fff, #1b1e27); --line: light-dark(#dfe2ea, #30343f); }
+  :root { color-scheme: dark; --accent: #67e8f9; --card: #15182b; --line: #2d3254; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: light-dark(#f5f6fa, #111319); }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: radial-gradient(circle at 50% -10%, #2a1d66, #0b0d1a 60%) fixed #0b0d1a; color: #eef0ff; }
   main { max-width: 960px; margin: auto; padding: 24px 16px 48px; }
   h1 { margin: 0; font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.2; }
   a { color: var(--accent); }
@@ -20,13 +29,20 @@
   li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   li a { font-weight: 600; font-size: 1.1rem; text-decoration: none; }
   li p { margin: 6px 0 10px; }
-  small { opacity: .7; }
+  small { opacity: .75; }
+  header { display: flex; gap: 12px; align-items: center; }
+  .squad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+  .squad button { display: grid; justify-items: center; padding: 10px 4px; transition: transform .15s; }
+  .squad button:hover { transform: translateY(-3px); }
+  .squad button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 18px #67e8f955; }
+  @media (prefers-reduced-motion: reduce) { .squad button { transition: none; } }
   .api { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
   code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: .85rem; }
 </style>
 <main>
-  <h1>Developer Resources</h1>
-  <p>Free learning links and tools for every level, also available as a JSON API.</p>
+  <header><img src="favicon.svg" width="48" height="48" alt=""><h1>DEVengers HQ</h1></header>
+  <p>Assemble your skills. Pick a hero to filter by level, then search the free resources.</p>
+  <div class="squad" id="squad"></div>
   <div class="filters">
     <input id="q" type="search" placeholder="Search title, topic or tag" aria-label="Search">
     <select id="category" aria-label="Category"><option value="">All categories</option></select>
@@ -39,13 +55,24 @@
   <p><a href="https://github.com/hanzlabaig-dev/developer-resources-api">Add a resource on GitHub</a></p>
 </main>
 <script>
+  __HEROES__
   const all = __DATA__;
   const $ = (id) => document.getElementById(id);
   const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? '' });
 
   for (const name of [...new Set(all.map((r) => r.category))].sort()) $('category').append(el('option', name));
 
+  for (const [level, hero] of Object.entries(HEROES)) {
+    const button = el('button');
+    button.dataset.level = level;
+    button.innerHTML = heroSvg(level, 56); // fixed art from heroes.js, never contributor text
+    button.append(el('strong', hero.name), el('small', `${hero.rank} · ${level}`));
+    button.onclick = () => { $('level').value = $('level').value === level ? '' : level; show(); };
+    $('squad').append(button);
+  }
+
   function show() {
+    for (const b of $('squad').children) b.setAttribute('aria-pressed', b.dataset.level === $('level').value);
     const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
     const list = all.filter((r) => {
       const text = [r.title, r.description, r.category, ...r.tags].join(' ').toLowerCase();

@@ -2,63 +2,87 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Developer Resources</title>
+<title>DEVengers HQ: Mission Widget</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; }
-  main { border: 1px solid #8886; border-radius: 12px; padding: 16px; }
-  h2 { margin: 8px 0; font-size: 1.2rem; }
-  a { color: light-dark(#3b49df, #9aa5ff); }
-  button, select { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #8886; }
-  button { background: #3b49df; color: #fff; border-color: #3b49df; cursor: pointer; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 8px; font: 14px/1.45 system-ui, sans-serif; color: #eef0ff; }
+  main { background: linear-gradient(160deg, #241a5c, #0b0d1a 65%); border: 1px solid #2d3254; border-radius: 16px; padding: 12px; }
+  header { display: flex; justify-content: space-between; font-weight: 700; }
+  button { font: inherit; color: inherit; background: #15182b; border: 1px solid #2d3254; border-radius: 10px; padding: 8px; cursor: pointer; }
+  .squad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+  .squad button { display: grid; justify-items: center; font-size: 12px; }
+  .squad button[aria-pressed="true"] { border-color: #67e8f9; box-shadow: 0 0 14px #67e8f966; }
+  .mission { min-height: 96px; }
+  h2 { font-size: 1.1rem; margin: 4px 0; }
+  p { margin: 4px 0; }
+  a { color: #67e8f9; }
+  .actions { display: flex; gap: 6px; margin-top: 10px; }
+  .actions button { flex: 1; }
+  #done { background: #6d4aff; border-color: #6d4aff; }
+  button:disabled { opacity: .5; cursor: default; }
 </style>
 <main>
-  <label>Level
-    <select id="level">
-      <option value="">All</option>
-      <option>beginner</option>
-      <option>intermediate</option>
-      <option>advanced</option>
-    </select>
-  </label>
-  <div aria-live="polite">
-    <h2><a id="link" target="_blank" rel="noopener">Loading…</a></h2>
-    <p id="text"></p>
+  <header><span>DEVengers HQ</span><span id="xp"></span></header>
+  <div class="squad" id="squad"></div>
+  <div class="mission" aria-live="polite">
     <small id="meta"></small>
+    <h2><a id="link" target="_blank" rel="noopener"></a></h2>
+    <p id="text"></p>
   </div>
-  <p><button id="next">Show another</button></p>
+  <div class="actions">
+    <button id="next">New mission</button>
+    <button id="done">Mission done +10 XP</button>
+  </div>
 </main>
 <script>
+  __HEROES__
   const $ = (id) => document.getElementById(id);
   let all = __DATA__; // shown instantly, refreshed below
+  let level = 'beginner';
   let current;
+  // Sandboxed frames can block storage; then progress lasts until reload.
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem('devengers-done')) || []; } catch {}
 
-  function show() {
-    const level = $('level').value;
-    const list = all.filter((r) => !level || r.level === level);
-    const others = list.filter((r) => r !== current);
-    const pool = others.length ? others : list;
-    current = pool[Math.floor(Math.random() * pool.length)];
-    if (!current) {
-      $('link').textContent = 'No resources yet';
-      $('link').removeAttribute('href');
-      $('text').textContent = $('meta').textContent = '';
-      return;
-    }
-    // textContent keeps contributor text from running as code.
-    $('link').textContent = current.title;
-    $('link').href = current.url;
-    $('text').textContent = current.description;
-    $('meta').textContent = `${current.category} · ${current.level}`;
+  function paint() {
+    $('xp').textContent = `${done.length * 10} XP`;
+    for (const b of $('squad').children) b.setAttribute('aria-pressed', b.dataset.level === level);
+    $('done').disabled = !current || done.includes(current.id);
   }
 
-  $('next').onclick = show;
-  $('level').onchange = show;
+  function next() {
+    const list = all.filter((r) => r.level === level && !done.includes(r.id));
+    const others = list.filter((r) => r.id !== current?.id);
+    const pool = others.length ? others : list;
+    current = pool[Math.floor(Math.random() * pool.length)];
+    // textContent keeps contributor text from running as code.
+    $('meta').textContent = `${HEROES[level].name} · ${current ? current.category : 'all clear'}`;
+    $('link').textContent = current ? current.title : 'All missions complete!';
+    if (current) $('link').href = current.url; else $('link').removeAttribute('href');
+    $('text').textContent = current ? current.description : 'Pick another hero.';
+    paint();
+  }
+
+  for (const [name, hero] of Object.entries(HEROES)) {
+    const button = document.createElement('button');
+    button.dataset.level = name;
+    button.innerHTML = heroSvg(name, 40);
+    button.append(hero.rank);
+    button.onclick = () => { level = name; next(); };
+    $('squad').append(button);
+  }
+  $('next').onclick = next;
+  $('done').onclick = () => {
+    done.push(current.id);
+    try { localStorage.setItem('devengers-done', JSON.stringify(done)); } catch {}
+    paint();
+  };
 
   fetch('__SITE_URL__/api/v1/resources.json')
     .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
     .then((body) => { all = body.data; })
     .catch(() => {}); // keep the built-in copy
-  show();
+  next();
 </script>
 </html>

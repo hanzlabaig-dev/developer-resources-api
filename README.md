@@ -24,7 +24,7 @@ Repository Settings > Pages > Source: **GitHub Actions**, then push to `main`.
 ## Show the widget on DEV
 1. Open your deployed `/embed.html`, view source, copy everything.
 2. DEV organization settings > Pages > Embedded HTML Pages (Sandboxed). Create a page with slug `resources` and paste.
-3. In a post or page: `{% embed /devengers/embed/resources 320 %}`
+3. In a post or page: `{% embed /devengers/embed/resources 360 %}`
 
 This needs the feature to be available to your organization and an admin (or authorized page manager).
 
