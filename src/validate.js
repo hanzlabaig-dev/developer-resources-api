@@ -22,7 +22,7 @@ export function validate(resources) {
   resources.forEach((r, i) => {
     const fail = (message) => errors.push(`#${i + 1} ${r?.title ?? ''}: ${message}`);
     if (!r || typeof r !== 'object') return fail('must be an object');
-    if (!isText(r.id, 60) || ids.has(r.id)) fail('id is required and must be unique');
+    if (!SLUG.test(r.id ?? '') || ids.has(r.id)) fail('id is required and must be unique');
     if (!isText(r.title, 120)) fail('title is required (max 120)');
     if (!isText(r.description, 300)) fail('description is required (max 300)');
     if (!isHttps(r.url)) fail('url must start with https://');
@@ -30,7 +30,9 @@ export function validate(resources) {
     else urls.add(new URL(r.url).href);
     if (!SLUG.test(r.category ?? '')) fail('category: lowercase letters, numbers, dashes');
     if (!LEVELS.includes(r.level)) fail(`level: ${LEVELS.join(' | ')}`);
-    if (!Array.isArray(r.tags) || !r.tags.every((t) => isText(t, 30))) fail('tags must be a list of words');
+    if (!Array.isArray(r.tags) || !r.tags.every((t) => typeof t === 'string' && t.length <= 30 && SLUG.test(t)))
+      fail('tags: lowercase letters, numbers, dashes');
+    if (Number.isNaN(Date.parse(r.createdAt))) fail('createdAt must be an ISO date');
     ids.add(r.id);
   });
   return errors;

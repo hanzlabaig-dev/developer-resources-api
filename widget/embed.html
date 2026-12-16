@@ -8,7 +8,9 @@
   body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; }
   main { border: 1px solid #8886; border-radius: 12px; padding: 16px; }
   h2 { margin: 8px 0; font-size: 1.2rem; }
-  button, select { font: inherit; padding: 6px 10px; }
+  a { color: light-dark(#3b49df, #9aa5ff); }
+  button, select { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #8886; }
+  button { background: #3b49df; color: #fff; border-color: #3b49df; cursor: pointer; }
 </style>
 <main>
   <label>Level
@@ -28,7 +30,7 @@
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
-  let all = [];
+  let all = __DATA__; // shown instantly, refreshed below
   let current;
 
   function show() {
@@ -55,7 +57,8 @@
 
   fetch('__SITE_URL__/api/v1/resources.json')
     .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-    .then((body) => { all = body.data; show(); })
-    .catch(() => { $('link').textContent = 'Could not load resources.'; });
+    .then((body) => { all = body.data; })
+    .catch(() => {}); // keep the built-in copy
+  show();
 </script>
 </html>

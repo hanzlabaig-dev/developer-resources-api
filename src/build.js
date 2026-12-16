@@ -30,10 +30,21 @@ export function build(outDir = join(root, 'dist'), siteUrl = process.env.SITE_UR
   for (const name of categories) json(`category/${name}`, resources.filter((r) => r.category === name));
   for (const level of LEVELS) json(`level/${level}`, resources.filter((r) => r.level === level));
 
-  const widget = readFileSync(join(root, 'widget/embed.html'), 'utf8')
-    .replaceAll('__SITE_URL__', siteUrl.replace(/\/$/, ''));
-  write('embed.html', widget);
-  write('index.html', widget);
+  const tags = [...new Set(resources.flatMap((r) => r.tags))].sort();
+  json('tags', tags.map((name) => ({ name, count: resources.filter((r) => r.tags.includes(name)).length })));
+  for (const name of tags) json(`tag/${name}`, resources.filter((r) => r.tags.includes(name)));
+  write('api/v1/index.json', JSON.stringify({
+    endpoints: ['resources.json', 'categories.json', 'tags.json',
+      'category/{name}.json', 'level/{level}.json', 'tag/{name}.json'],
+  }));
+
+  // Data is inlined so pages render at once; "<" is escaped so text cannot close the script tag.
+  const data = JSON.stringify(resources).replaceAll('<', '\\u003c');
+  const page = (source) => readFileSync(join(root, source), 'utf8')
+    .replaceAll('__SITE_URL__', () => siteUrl.replace(/\/$/, ''))
+    .replace('__DATA__', () => data);
+  write('embed.html', page('widget/embed.html'));
+  write('index.html', page('web/index.html'));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

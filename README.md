@@ -7,6 +7,11 @@ A free, static REST-style API of resources for developers of all levels, hosted 
 - `/api/v1/categories.json`
 - `/api/v1/category/<name>.json`
 - `/api/v1/level/<beginner|intermediate|advanced>.json`
+- `/api/v1/tags.json`
+- `/api/v1/tag/<name>.json`
+- `/api/v1/index.json` (list of endpoints)
+
+Live site: https://hanzlabaig-dev.github.io/developer-resources-api/
 
 ## Run locally (Node 20+, no installs)
     npm test

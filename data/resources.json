@@ -122,5 +122,141 @@
       "devops"
     ],
     "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-011",
+    "title": "DevDocs",
+    "url": "https://devdocs.io/",
+    "description": "Fast, searchable documentation for many languages and tools.",
+    "category": "tools",
+    "level": "beginner",
+    "tags": [
+      "docs"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-012",
+    "title": "web.dev",
+    "url": "https://web.dev/learn",
+    "description": "Courses on modern, fast and accessible websites.",
+    "category": "web",
+    "level": "intermediate",
+    "tags": [
+      "performance",
+      "accessibility"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-013",
+    "title": "React Docs",
+    "url": "https://react.dev/learn",
+    "description": "Official guide to building interfaces with React.",
+    "category": "web",
+    "level": "intermediate",
+    "tags": [
+      "react",
+      "javascript"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-014",
+    "title": "TypeScript Handbook",
+    "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+    "description": "Official introduction to TypeScript.",
+    "category": "web",
+    "level": "intermediate",
+    "tags": [
+      "typescript"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-015",
+    "title": "Exercism",
+    "url": "https://exercism.org/",
+    "description": "Coding practice with mentoring in many languages.",
+    "category": "learning",
+    "level": "beginner",
+    "tags": [
+      "practice"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-016",
+    "title": "CS50x",
+    "url": "https://cs50.harvard.edu/x/",
+    "description": "Harvard's free introduction to computer science.",
+    "category": "learning",
+    "level": "beginner",
+    "tags": [
+      "courses",
+      "computer-science"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-017",
+    "title": "SQLBolt",
+    "url": "https://sqlbolt.com/",
+    "description": "Short interactive SQL lessons.",
+    "category": "database",
+    "level": "beginner",
+    "tags": [
+      "sql"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-018",
+    "title": "Learn Git Branching",
+    "url": "https://learngitbranching.js.org/",
+    "description": "Visual, interactive Git exercises.",
+    "category": "tools",
+    "level": "beginner",
+    "tags": [
+      "git"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-019",
+    "title": "Docker Get Started",
+    "url": "https://docs.docker.com/get-started/",
+    "description": "Official introduction to containers.",
+    "category": "tools",
+    "level": "intermediate",
+    "tags": [
+      "docker",
+      "devops"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-020",
+    "title": "OWASP Cheat Sheets",
+    "url": "https://cheatsheetseries.owasp.org/",
+    "description": "Practical security guidance for common problems.",
+    "category": "security",
+    "level": "intermediate",
+    "tags": [
+      "owasp"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-021",
+    "title": "System Design Primer",
+    "url": "https://github.com/donnemartin/system-design-primer",
+    "description": "How to design large systems, with interview practice.",
+    "category": "architecture",
+    "level": "advanced",
+    "tags": [
+      "system-design"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
   }
 ]
