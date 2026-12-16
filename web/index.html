@@ -30,6 +30,7 @@
   li a { font-weight: 600; font-size: 1.1rem; text-decoration: none; }
   li p { margin: 6px 0 10px; }
   small { opacity: .75; }
+  iframe { display: block; width: min(100%, 356px); height: auto; aspect-ratio: 1; margin: 12px auto; border: 0; color-scheme: light; }
   header { display: flex; gap: 12px; align-items: center; }
   .squad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
   .squad button { display: grid; justify-items: center; padding: 10px 4px; transition: transform .15s; }
@@ -42,6 +43,7 @@
 <main>
   <header><img src="favicon.svg" width="48" height="48" alt=""><h1>DEVengers HQ</h1></header>
   <p>Assemble your skills. Pick a hero to filter by level, then search the free resources.</p>
+  <iframe src="box.html" title="Survival mission box"></iframe>
   <div class="squad" id="squad"></div>
   <div class="filters">
     <input id="q" type="search" placeholder="Search title, topic or tag" aria-label="Search">
