@@ -65,7 +65,7 @@
   for (const [level, hero] of Object.entries(HEROES)) {
     const button = el('button');
     button.dataset.level = level;
-    button.innerHTML = heroSvg(level, 56); // fixed art from heroes.js, never contributor text
+    button.innerHTML = heroImg(level, 56); // fixed art from heroes.js, never contributor text
     button.append(el('strong', hero.name), el('small', `${hero.rank} · ${level}`));
     button.onclick = () => { $('level').value = $('level').value === level ? '' : level; show(); };
     $('squad').append(button);

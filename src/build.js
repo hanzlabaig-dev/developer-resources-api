@@ -40,7 +40,10 @@ export function build(outDir = join(root, 'dist'), siteUrl = process.env.SITE_UR
 
   // Data is inlined so pages render at once; "<" is escaped so text cannot close the script tag.
   const data = JSON.stringify(resources).replaceAll('<', '\\u003c');
-  const heroes = readFileSync(join(root, 'web/heroes.js'), 'utf8');
+  // Small assets become data URLs, so the pasted widget needs no extra requests.
+  const heroes = readFileSync(join(root, 'web/heroes.js'), 'utf8').replace(/__([\w]+)\.(png|ogg)__/g,
+    (_, name, ext) => `data:${ext === 'png' ? 'image/png' : 'audio/ogg'};base64,`
+      + readFileSync(join(root, 'web/assets', `${name}.${ext}`)).toString('base64'));
   const page = (source) => readFileSync(join(root, source), 'utf8')
     .replace('__HEROES__', () => heroes)
     .replaceAll('__SITE_URL__', () => siteUrl.replace(/\/$/, ''))

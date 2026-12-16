@@ -21,6 +21,11 @@
   .actions button { flex: 1; }
   #done { background: #6d4aff; border-color: #6d4aff; }
   button:disabled { opacity: .5; cursor: default; }
+  #badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 12px; }
+  #badges span { display: flex; align-items: center; gap: 4px; border: 1px solid #2d3254; border-radius: 99px; padding: 2px 8px; opacity: .45; }
+  #badges span.on { opacity: 1; border-color: #ffb020; }
+  #badges img { image-rendering: pixelated; }
+  .spark { position: fixed; width: 18px; image-rendering: pixelated; pointer-events: none; }
 </style>
 <main>
   <header><span>DEVengers HQ</span><span id="xp"></span></header>
@@ -34,6 +39,7 @@
     <button id="next">New mission</button>
     <button id="done">Mission done +10 XP</button>
   </div>
+  <div id="badges" aria-label="Badges"></div>
 </main>
 <script>
   __HEROES__
@@ -45,7 +51,32 @@
   let done = [];
   try { done = JSON.parse(localStorage.getItem('devengers-done')) || []; } catch {}
 
+  const BADGES = [['First mission', 1], ['Squad ready', 5], ['HQ hero', 15]];
+
+  function celebrate() {
+    new Audio(SOUND).play().catch(() => {}); // some browsers cannot play it
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const from = $('done').getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const gem = Object.assign(new Image(), { src: GEM, className: 'spark', alt: '' });
+      gem.style.cssText = `left:${from.x + from.width / 2}px;top:${from.y}px`;
+      document.body.append(gem);
+      gem.animate(
+        [{ transform: 'none', opacity: 1 },
+          { transform: `translate(${(Math.random() - .5) * 260}px, ${-Math.random() * 160}px) rotate(360deg)`, opacity: 0 }],
+        { duration: 800, easing: 'ease-out' },
+      ).onfinish = () => gem.remove();
+    }
+  }
+
   function paint() {
+    $('badges').replaceChildren(...BADGES.map(([name, need]) => {
+      const badge = document.createElement('span');
+      badge.className = done.length >= need ? 'on' : '';
+      badge.append(Object.assign(new Image(12, 12), { src: GEM, alt: '' }),
+        done.length >= need ? name : `${name} (${need})`);
+      return badge;
+    }));
     $('xp').textContent = `${done.length * 10} XP`;
     for (const b of $('squad').children) b.setAttribute('aria-pressed', b.dataset.level === level);
     $('done').disabled = !current || done.includes(current.id);
@@ -67,7 +98,7 @@
   for (const [name, hero] of Object.entries(HEROES)) {
     const button = document.createElement('button');
     button.dataset.level = name;
-    button.innerHTML = heroSvg(name, 40);
+    button.innerHTML = heroImg(name, 40);
     button.append(hero.rank);
     button.onclick = () => { level = name; next(); };
     $('squad').append(button);
@@ -77,6 +108,7 @@
     done.push(current.id);
     try { localStorage.setItem('devengers-done', JSON.stringify(done)); } catch {}
     paint();
+    celebrate();
   };
 
   fetch('__SITE_URL__/api/v1/resources.json')
