@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survival Mission Box</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 8px; display: grid; justify-content: center; font-family: system-ui, sans-serif; }
+  /* A square box; every size inside scales with its width, so phone and desktop match. */
+  main { width: min(calc(100vw - 16px), 340px); aspect-ratio: 1; container-type: inline-size; }
+  .panel { width: 100%; height: 100%; padding: 7cqw; display: flex; flex-direction: column; gap: 2.5cqw;
+    background: url('__ui_panel.png__') 0 0 / 100% 100%; color: #15120f; }
+  button { border: 0; padding: 0; background: none center / 100% 100% no-repeat; cursor: pointer; font: inherit; }
+  button:active { transform: scale(.94); }
+  button:focus-visible, a:focus-visible { outline: 2px solid #064e57; }
+  button:disabled { opacity: .45; cursor: default; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; }
+  .tabs button { height: 12cqw; background-image: url('__ui_tab.png__'); color: #fff; font-size: 3.5cqw;
+    font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 1cqw; }
+  .tabs button[aria-pressed="true"] { background-image: url('__ui_tab_on.png__'); color: #111; }
+  .tabs img { width: 7cqw; height: 7cqw; object-fit: contain; }
+  .mission { flex: 1; min-height: 0; overflow: auto; text-align: center; display: flex; flex-direction: column; justify-content: safe center; }
+  h2 { margin: 1cqw 0; font-size: 6.2cqw; line-height: 1.15; }
+  a { color: #073b66; }
+  p { margin: 0; font-size: 4cqw; line-height: 1.35; font-weight: 500; }
+  small { font-size: 3.4cqw; font-weight: 700; text-transform: uppercase; }
+  .bar { position: relative; aspect-ratio: 9.05; background: url('__ui_frame.png__') 0 0 / 100% 100%; }
+  .bar i { position: absolute; inset: 0; background: url('__ui_fill.png__') 0 0 / 100% 100%; transition: clip-path .4s; }
+  .actions { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 4cqw; }
+  .actions button { width: 16cqw; height: 16cqw; }
+  #next { background-image: url('__ui_next.png__'); }
+  #done { background-image: url('__ui_done.png__'); }
+</style>
+<main>
+  <div class="panel">
+    <div class="tabs" id="tabs"></div>
+    <div class="mission" aria-live="polite">
+      <small id="meta"></small>
+      <h2><a id="link" target="_blank" rel="noopener"></a></h2>
+      <p id="text"></p>
+    </div>
+    <div class="bar" role="img" id="bar"><i id="fill"></i></div>
+    <div class="actions">
+      <button id="next" aria-label="Next mission" title="Next mission"></button>
+      <span id="count"></span>
+      <button id="done" aria-label="Mark mission done" title="Mission done"></button>
+    </div>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let all = __DATA__; // shown instantly, refreshed below
+  const LEVELS = [['beginner', 'Easy', '__ui_key.png__'], ['intermediate', 'Medium', '__ui_knife.png__'],
+    ['advanced', 'Hard', '__ui_aid.png__']];
+  let level = 'beginner';
+  let current;
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem('devengers-done')) || []; } catch {}
+
+  function paint() {
+    const inLevel = all.filter((r) => r.level === level);
+    const finished = inLevel.filter((r) => done.includes(r.id)).length;
+    const share = inLevel.length ? finished / inLevel.length : 0;
+    // 9.15% and 9.75% are the empty margins at each end of the fill image.
+    $('fill').style.clipPath = `inset(0 ${100 - (9.15 + share * 81.1)}% 0 0)`;
+    $('bar').setAttribute('aria-label', `${finished} of ${inLevel.length} missions done`);
+    $('count').textContent = `${finished} / ${inLevel.length}`;
+    $('done').disabled = !current || done.includes(current.id);
+    for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.level === level);
+  }
+
+  function next() {
+    const list = all.filter((r) => r.level === level && !done.includes(r.id));
+    const others = list.filter((r) => r.id !== current?.id);
+    const pool = others.length ? others : list;
+    current = pool[Math.floor(Math.random() * pool.length)];
+    // textContent keeps contributor text from running as code.
+    $('meta').textContent = current ? current.category : 'all clear';
+    $('link').textContent = current ? current.title : 'You survived!';
+    if (current) $('link').href = current.url; else $('link').removeAttribute('href');
+    $('text').textContent = current ? current.description : 'Pick another difficulty.';
+    paint();
+  }
+
+  for (const [name, label, icon] of LEVELS) {
+    const button = document.createElement('button');
+    button.dataset.level = name;
+    button.append(Object.assign(new Image(), { src: icon, alt: '' }), label);
+    button.onclick = () => { level = name; next(); };
+    $('tabs').append(button);
+  }
+  $('next').onclick = next;
+  $('done').onclick = () => {
+    done.push(current.id);
+    try { localStorage.setItem('devengers-done', JSON.stringify(done)); } catch {}
+    paint();
+  };
+
+  fetch('__SITE_URL__/api/v1/resources.json')
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then((body) => { all = body.data; })
+    .catch(() => {}); // keep the built-in copy
+  next();
+</script>
+</html>

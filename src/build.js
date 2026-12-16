@@ -41,14 +41,16 @@ export function build(outDir = join(root, 'dist'), siteUrl = process.env.SITE_UR
   // Data is inlined so pages render at once; "<" is escaped so text cannot close the script tag.
   const data = JSON.stringify(resources).replaceAll('<', '\\u003c');
   // Small assets become data URLs, so the pasted widget needs no extra requests.
-  const heroes = readFileSync(join(root, 'web/heroes.js'), 'utf8').replace(/__([\w]+)\.(png|ogg)__/g,
+  const inline = (text) => text.replace(/__([\w]+)\.(png|ogg)__/g,
     (_, name, ext) => `data:${ext === 'png' ? 'image/png' : 'audio/ogg'};base64,`
       + readFileSync(join(root, 'web/assets', `${name}.${ext}`)).toString('base64'));
-  const page = (source) => readFileSync(join(root, source), 'utf8')
+  const heroes = inline(readFileSync(join(root, 'web/heroes.js'), 'utf8'));
+  const page = (source) => inline(readFileSync(join(root, source), 'utf8'))
     .replace('__HEROES__', () => heroes)
     .replaceAll('__SITE_URL__', () => siteUrl.replace(/\/$/, ''))
     .replace('__DATA__', () => data);
   write('embed.html', page('widget/embed.html'));
+  write('box.html', page('widget/box.html'));
   write('index.html', page('web/index.html'));
   for (const file of ['favicon.svg', 'og.png']) write(file, readFileSync(join(root, 'web', file)));
 }
