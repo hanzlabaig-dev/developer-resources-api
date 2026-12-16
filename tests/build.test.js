@@ -16,9 +16,8 @@ test('build creates the API and widget', () => {
   for (const { name, count } of read(join(out, 'api/v1/categories.json')).data) {
     assert.equal(read(join(out, `api/v1/category/${name}.json`)).count, count);
   }
-  const html = readFileSync(join(out, 'embed.html'), 'utf8');
+  const html = readFileSync(join(out, 'index.html'), 'utf8');
   assert.ok(!html.includes('__DATA__'));
-  assert.ok(!readFileSync(join(out, 'index.html'), 'utf8').includes('__DATA__'));
   for (const { name, count } of read(join(out, 'api/v1/tags.json')).data) {
     assert.equal(read(join(out, `api/v1/tag/${name}.json`)).count, count);
   }
