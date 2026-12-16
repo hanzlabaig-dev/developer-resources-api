@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer Resources</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; }
+  main { border: 1px solid #8886; border-radius: 12px; padding: 16px; }
+  h2 { margin: 8px 0; font-size: 1.2rem; }
+  button, select { font: inherit; padding: 6px 10px; }
+</style>
+<main>
+  <label>Level
+    <select id="level">
+      <option value="">All</option>
+      <option>beginner</option>
+      <option>intermediate</option>
+      <option>advanced</option>
+    </select>
+  </label>
+  <div aria-live="polite">
+    <h2><a id="link" target="_blank" rel="noopener">Loading…</a></h2>
+    <p id="text"></p>
+    <small id="meta"></small>
+  </div>
+  <p><button id="next">Show another</button></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let all = [];
+  let current;
+
+  function show() {
+    const level = $('level').value;
+    const list = all.filter((r) => !level || r.level === level);
+    const others = list.filter((r) => r !== current);
+    const pool = others.length ? others : list;
+    current = pool[Math.floor(Math.random() * pool.length)];
+    if (!current) {
+      $('link').textContent = 'No resources yet';
+      $('link').removeAttribute('href');
+      $('text').textContent = $('meta').textContent = '';
+      return;
+    }
+    // textContent keeps contributor text from running as code.
+    $('link').textContent = current.title;
+    $('link').href = current.url;
+    $('text').textContent = current.description;
+    $('meta').textContent = `${current.category} · ${current.level}`;
+  }
+
+  $('next').onclick = show;
+  $('level').onchange = show;
+
+  fetch('__SITE_URL__/api/v1/resources.json')
+    .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+    .then((body) => { all = body.data; show(); })
+    .catch(() => { $('link').textContent = 'Could not load resources.'; });
+</script>
+</html>

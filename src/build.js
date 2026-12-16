@@ -1,0 +1,42 @@
+// Turns data/resources.json into a static API inside dist/.
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { validate, LEVELS } from './validate.js';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+
+export function build(outDir = join(root, 'dist'), siteUrl = process.env.SITE_URL ?? '.') {
+  const resources = JSON.parse(readFileSync(join(root, 'data/resources.json'), 'utf8'));
+  const errors = validate(resources);
+  if (errors.length) throw new Error(`Invalid data:\n${errors.join('\n')}`);
+
+  const write = (path, content) => {
+    const file = join(outDir, path);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, content);
+  };
+  const json = (path, data) =>
+    write(`api/v1/${path}.json`, JSON.stringify({ count: data.length, data }));
+
+  rmSync(outDir, { recursive: true, force: true });
+  const categories = [...new Set(resources.map((r) => r.category))].sort();
+
+  json('resources', resources);
+  json('categories', categories.map((name) => ({
+    name,
+    count: resources.filter((r) => r.category === name).length,
+  })));
+  for (const name of categories) json(`category/${name}`, resources.filter((r) => r.category === name));
+  for (const level of LEVELS) json(`level/${level}`, resources.filter((r) => r.level === level));
+
+  const widget = readFileSync(join(root, 'widget/embed.html'), 'utf8')
+    .replaceAll('__SITE_URL__', siteUrl.replace(/\/$/, ''));
+  write('embed.html', widget);
+  write('index.html', widget);
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  build();
+  console.log('Built dist/');
+}

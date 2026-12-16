@@ -1,0 +1,126 @@
+[
+  {
+    "id": "res-001",
+    "title": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/",
+    "description": "Reference for HTML, CSS and JavaScript.",
+    "category": "web",
+    "level": "beginner",
+    "tags": [
+      "html",
+      "css",
+      "javascript"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-002",
+    "title": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/",
+    "description": "Free interactive coding lessons.",
+    "category": "learning",
+    "level": "beginner",
+    "tags": [
+      "courses"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-003",
+    "title": "The Odin Project",
+    "url": "https://www.theodinproject.com/",
+    "description": "Full stack curriculum built around projects.",
+    "category": "learning",
+    "level": "beginner",
+    "tags": [
+      "fullstack"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-004",
+    "title": "roadmap.sh",
+    "url": "https://roadmap.sh/",
+    "description": "Learning roadmaps for developer roles.",
+    "category": "career",
+    "level": "beginner",
+    "tags": [
+      "roadmap"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-005",
+    "title": "Pro Git",
+    "url": "https://git-scm.com/book/en/v2",
+    "description": "The free book about Git.",
+    "category": "tools",
+    "level": "beginner",
+    "tags": [
+      "git"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-006",
+    "title": "Node.js Docs",
+    "url": "https://nodejs.org/docs/latest/api/",
+    "description": "Official Node.js API reference.",
+    "category": "backend",
+    "level": "intermediate",
+    "tags": [
+      "node",
+      "javascript"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-007",
+    "title": "Python Tutorial",
+    "url": "https://docs.python.org/3/tutorial/",
+    "description": "Official introduction to Python.",
+    "category": "backend",
+    "level": "beginner",
+    "tags": [
+      "python"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-008",
+    "title": "PostgreSQL Tutorial",
+    "url": "https://www.postgresql.org/docs/current/tutorial.html",
+    "description": "Official SQL and PostgreSQL tutorial.",
+    "category": "database",
+    "level": "beginner",
+    "tags": [
+      "sql",
+      "postgres"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-009",
+    "title": "OWASP Top Ten",
+    "url": "https://owasp.org/www-project-top-ten/",
+    "description": "Common web application security risks.",
+    "category": "security",
+    "level": "intermediate",
+    "tags": [
+      "owasp"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  },
+  {
+    "id": "res-010",
+    "title": "The Twelve-Factor App",
+    "url": "https://12factor.net/",
+    "description": "Method for building deployable web services.",
+    "category": "architecture",
+    "level": "advanced",
+    "tags": [
+      "devops"
+    ],
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  }
+]
